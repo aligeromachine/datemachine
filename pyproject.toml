@@ -1,6 +1,6 @@
 [project]
-name = "datemachine"
-version = "0.0.2"
+name = "datetimemachine"
+version = "0.0.3"
 description = "Immutable date value-object over datetime with parsing and formatting — stdlib only"
 readme = "README.md"
 license = "MIT"
