@@ -1,7 +1,6 @@
 [project]
 name = "datemachine"
-# ⚠️ держать равной __version__ в src/datemachine/__init__.py — тест сверяет
-version = "0.0.1"
+version = "0.0.2"
 description = "Immutable date value-object over datetime with parsing and formatting — stdlib only"
 readme = "README.md"
 license = "MIT"
