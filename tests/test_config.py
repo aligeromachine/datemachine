@@ -2,7 +2,7 @@
 
 import pytest
 
-from datemachine.config import Config, _env_int, config
+from datetimemachine.config import Config, _env_int, config
 
 
 class TestEnvInt:

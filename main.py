@@ -8,7 +8,7 @@
 from dataclasses import FrozenInstanceError
 from datetime import UTC, datetime, timedelta, timezone
 
-from datemachine import (
+from datetimemachine import (
     DateFmt,
     DateMachine,
     config,

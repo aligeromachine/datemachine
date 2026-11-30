@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from datemachine import DateMachine
+from datetimemachine import DateMachine
 
 
 class TestConstruct:

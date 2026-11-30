@@ -4,8 +4,8 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from datemachine import DateFmt, DateMachine, date_helpers
-from datemachine.config import Config
+from datetimemachine import DateFmt, DateMachine, date_helpers
+from datetimemachine.config import Config
 
 DP = DateMachine(2026, 1, 1, 12, 0, 0)
 

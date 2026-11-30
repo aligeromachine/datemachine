@@ -2,7 +2,7 @@
 
 import pytest
 
-from datemachine import DateMachine
+from datetimemachine import DateMachine
 
 DP = DateMachine(2026, 11, 29, 14, 35, 2)
 

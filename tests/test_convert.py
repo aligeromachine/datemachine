@@ -2,7 +2,7 @@
 
 from datetime import UTC, date, datetime, time, timedelta, timezone
 
-from datemachine import DateMachine
+from datetimemachine import DateMachine
 
 FULL = DateMachine(2026, 11, 29, 14, 35, 2)
 

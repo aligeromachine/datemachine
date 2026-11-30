@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
-from datemachine import DateMachine
+from datetimemachine import DateMachine
 
 FULL = DateMachine(2026, 11, 29, 14, 35, 2)
 
