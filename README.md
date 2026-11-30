@@ -5,20 +5,20 @@
 ноль зависимостей.
 
 
-## Install datemachine
+## Install datetimemachine
 
 ```bash
-uv add reqmachine
+uv add datetimemachine
 # or
-pip install reqmachine
+pip install datetimemachine
 ```
 
-Проверить установку: команда `datemachine` печатает имя и версию пакета.
+Проверить установку: команда `datetimemachine` печатает имя и версию пакета.
 
 ```python
 from datetime import timedelta
 
-from datemachine import DateMachine
+from datetimemachine import DateMachine
 
 dp = DateMachine.load_str("2026-11-29T14:35:02")
 print(dp)  # 29-11-2026 14:35:02
@@ -48,7 +48,7 @@ print(f"{dp:%Y-%m-%d}")  # 2026-11-29
 
 ```python
 from datetime import datetime, timedelta
-from datemachine import DateMachine
+from datetimemachine import DateMachine
 
 # --- создание (способы; последняя строка «побеждает») ---
 dp = DateMachine(2026, 11, 29, 14, 35, 2)
@@ -214,8 +214,8 @@ config = Config()
 ```python
 # date_helpers.py
 from datetime import datetime
-from datemachine import DateMachine, DateFmt
-from datemachine.config import config
+from datetimemachine import DateMachine, DateFmt
+from datetimemachine.config import config
 
 
 def _tz(tz_hours: int | None) -> int:
@@ -255,7 +255,7 @@ TZ_OFFSET_HOURS=0 python app.py    # переопределение без пр�
 ### Имя файла по локальному времени
 
 ```python
-from datemachine import local_filename_now
+from datetimemachine import local_filename_now
 
 name = f"report_{local_filename_now()}.csv"
 # 'report_29-11-2026_21-42-17.csv'
@@ -264,7 +264,7 @@ name = f"report_{local_filename_now()}.csv"
 ### Разбор даты из имени файла, пришедшего в UTC
 
 ```python
-from datemachine import DateMachine, config
+from datetimemachine import DateMachine, config
 
 dp = DateMachine.load_name("data_2026-11-29_11-35-02.json")
 print(dp)  # 29-11-2026 11:35:02 (UTC)
@@ -302,7 +302,7 @@ workdays = [d for d in days if not d.is_weekend()]
 ### Тесты без моков
 
 ```python
-from datemachine import DateMachine, local_filename
+from datetimemachine import DateMachine, local_filename
 
 
 def test_local_filename_respects_tz():
