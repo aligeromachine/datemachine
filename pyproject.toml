@@ -1,0 +1,46 @@
+[project]
+name = "datemachine"
+# ⚠️ держать равной __version__ в src/datemachine/__init__.py — тест сверяет
+version = "0.0.1"
+description = "Immutable date value-object over datetime with parsing and formatting — stdlib only"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [
+    { name = "aligero", email = "aligeromachine@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+datemachine = "datemachine.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=6",
+    "ruff>=0.17",
+    "ty>=0.0.108",
+]
+
+# ─── uv ──────────────────────────────────────────────────────────────
+[tool.uv]
+# Копировать Python в .venv вместо симлинка.
+# Защищает виртуальное окружение от «поломки», когда uv-managed
+# интерпретатор (например, 3.14) удаляется/переустанавливается.
+link-mode = "copy"
+
+[build-system]
+requires = ["uv-build>=0.12.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
