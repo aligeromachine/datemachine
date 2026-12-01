@@ -2,7 +2,7 @@ from . import __version__
 
 
 def main() -> None:
-    print("name: datemachine")
+    print("name: datetimemachine")
     print(f"version: {__version__}")
 
 

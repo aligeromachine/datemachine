@@ -1,5 +1,6 @@
 """Публичное API пакета: реэкспорты, версия, CLI-точка входа."""
 
+import importlib.metadata
 import tomllib
 from pathlib import Path
 
@@ -11,10 +12,26 @@ PYPROJECT = Path(__file__).resolve().parent.parent / "pyproject.toml"
 
 
 def test_version_matches_pyproject() -> None:
-    # __version__ (из метаданных или fallback) == version в pyproject.toml
+    # версия из метаданных установленного пакета == version в pyproject.toml.
+    # Без установки __version__ = "0.0.0" («неизвестно») — сверять нечего.
     with PYPROJECT.open("rb") as f:
         pyproject_version = tomllib.load(f)["project"]["version"]
-    assert datetimemachine.__version__ == pyproject_version
+    try:
+        installed = importlib.metadata.version("datetimemachine")
+    except importlib.metadata.PackageNotFoundError:
+        pytest.skip("пакет не установлен — работает fallback 0.0.0")
+    assert datetimemachine.__version__ == installed == pyproject_version
+
+
+def test_console_script_points_to_existing_module() -> None:
+    # entry point должен указывать на живой модуль: после переименования
+    # пакета `datemachine.__main__` молча перестал существовать
+    with PYPROJECT.open("rb") as f:
+        scripts = tomllib.load(f)["project"]["scripts"]
+    assert scripts  # хотя бы одна команда объявлена
+    for value in scripts.values():
+        module = value.partition(":")[0]
+        importlib.import_module(module)
 
 
 @pytest.mark.parametrize(
@@ -48,5 +65,5 @@ def test_cli_main_prints_name_and_version(capsys: pytest.CaptureFixture) -> None
 
     main()
     out = capsys.readouterr().out
-    assert "name: datemachine" in out
+    assert "name: datetimemachine" in out
     assert f"version: {datetimemachine.__version__}" in out

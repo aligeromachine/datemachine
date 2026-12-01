@@ -179,6 +179,10 @@ class DateMachine:
         return type(self)._from_dt(self.to_dt() + other)
 
     def __radd__(self, other: timedelta) -> Self:
+        # Без guard'а: subclass + DateMachine → бесконечная рекурсия
+        # (отражённый вызов __radd__ снова делает self + other)
+        if not isinstance(other, timedelta):
+            return NotImplemented
         return self + other
 
     @overload
@@ -318,16 +322,3 @@ class DateMachine:
 
     def __str__(self) -> str:
         return self.pretty()
-
-    # =========================================================
-    # Шорткаты (legacy — оставлены для совместимости)
-    # =========================================================
-
-    def time_Hours(self, hours: int = 0, minutes: int = 0) -> datetime:
-        return self.to_dt(hours=hours, minutes=minutes)
-
-    def time_Days(self, days: int = 0) -> datetime:
-        return self.to_dt(days=days)
-
-    def time_Days_rev(self, days: int = 0) -> datetime:
-        return self.to_dt_rev(days=days)

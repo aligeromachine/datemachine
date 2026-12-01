@@ -2,18 +2,36 @@
 
 # Changelog
 
-All notable changes to **datemachine** will be documented in this file.
+All notable changes to **datetimemachine** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.0.6]
 
 - Фикс контракта парсинга: `load_str`/`load_name` возвращают `None` на
   regex-валидные, но несуществующие даты (`2026-02-30`, `24:00:00`), а не
   бросают `ValueError`
 - `isoformat(sep, timespec)` — проброс параметра `timespec`
 - Покрытие тестами 99%
+
+### Changed
+- CLI печатает актуальное имя пакета: `name: datetimemachine`
+
+### Fixed
+- Консольная точка входа снова сломалась после переименования пакета
+  (`datemachine.__main__` не существует); команда переименована в
+  `datetimemachine` и указывает на `datetimemachine.__main__:main`
+- `__radd__` без проверки типа давал `RecursionError` при арифметике
+  с наследниками `DateMachine` — теперь возвращает `NotImplemented` → `TypeError`
+- Fallback `__version__` = `"0.0.0"` — метка «версия неизвестна» при запуске
+  без установленного пакета (вместо врущей угаданной версии); тест версии
+  пропускается, если метаданных нет. Regression-тесты на entry point и `__radd__`
+- justfile: покрытие `--cov=datemachine` → `--cov=datetimemachine`
+
+### Removed
+- Legacy-шорткаты `time_Hours`/`time_Days`/`time_Days_rev` — полные дубликаты
+  `to_dt()`/`to_dt_rev()`, опубликованных релизов под старым API не было
 
 ## [0.0.1] - 2026-11-30
 

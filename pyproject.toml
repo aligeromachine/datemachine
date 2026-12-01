@@ -1,6 +1,6 @@
 [project]
 name = "datetimemachine"
-version = "0.0.5"
+version = "0.0.6"
 description = "Immutable date value-object over datetime with parsing and formatting — stdlib only"
 readme = "README.md"
 license = "MIT"
@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.scripts]
-datemachine = "datemachine.__main__:main"
+datetimemachine = "datetimemachine.__main__:main"
 
 [dependency-groups]
 dev = [

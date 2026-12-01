@@ -15,8 +15,9 @@ from .dtmachine import DateFmt, DateMachine
 try:
     __version__ = importlib.metadata.version("datetimemachine")
 except importlib.metadata.PackageNotFoundError:  # запуск из исходников без установки
-    # держать равным version в pyproject.toml — тест test_version_matches_pyproject сверяет
-    __version__ = "0.0.1"
+    # "0.0.0" — метка «версия неизвестна»: метаданных нет, а угаданная
+    # версия врёт (установленная всегда берётся из метаданных выше)
+    __version__ = "0.0.0"
 
 __all__ = [
     "Config",

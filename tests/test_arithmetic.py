@@ -65,3 +65,22 @@ class TestMicrosecondTruncation:
         # точность выше секунды — только через to_dt()
         precise = DP.to_dt() + timedelta(microseconds=1_500_000)
         assert precise.microsecond == 500_000
+
+
+class _Sub(DateMachine):  # ty: ignore[subclass-of-dataclass-with-order]
+    """Наследник без полей — для проверки отражённых операций."""
+
+
+class TestRaddGuard:
+    """__radd__ обязан возвращать NotImplemented, иначе RecursionError."""
+
+    def test_base_plus_sub_is_typeerror(self) -> None:
+        with pytest.raises(TypeError):
+            DP + _Sub(2026, 11, 29)  # ty: ignore[unsupported-operator]
+
+    def test_sub_plus_base_is_typeerror(self) -> None:
+        with pytest.raises(TypeError):
+            _Sub(2026, 11, 29) + DP  # ty: ignore[unsupported-operator]
+
+    def test_timedelta_plus_sub_still_works(self) -> None:
+        assert timedelta(hours=3) + _Sub(2026, 11, 29, 14) == _Sub(2026, 11, 29, 17)

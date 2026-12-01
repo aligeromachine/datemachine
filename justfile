@@ -36,7 +36,7 @@ test *args:
 
 # Запустить тесты с покрытием
 test-cov:
-    uv run --no-sync pytest tests/ --cov=datemachine
+    uv run --no-sync pytest tests/ --cov=datetimemachine
 
 # Собрать дистрибутивы (wheel + sdist)
 build:

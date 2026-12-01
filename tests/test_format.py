@@ -79,17 +79,6 @@ class TestDateFmt:
         assert DateFmt.DAY_END == "23:59:59"
 
 
-class TestLegacyShortcuts:
-    def test_time_hours(self) -> None:
-        assert DP.time_Hours(minutes=30) == DP.to_dt(minutes=30)
-
-    def test_time_days(self) -> None:
-        assert DP.time_Days(days=1) == DP.to_dt(days=1)
-
-    def test_time_days_rev(self) -> None:
-        assert DP.time_Days_rev(days=1) == DP.to_dt_rev(days=1)
-
-
 class TestFormatPassthrough:
     def test_spec_without_percent_passes_through(self) -> None:
         # strftime возвращает текст без % как есть (как у datetime)
